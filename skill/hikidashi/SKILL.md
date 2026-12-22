@@ -7,7 +7,20 @@ description: この会話で学んだ用語・概念を、復習アプリ Hikida
 
 会話の中でユーザーが知らなかった用語・概念を、1概念1枚のカードにして Hikidashi に保存する。
 
-## 接続情報
+## つなぎ方
+
+Hikidashi のコネクタ(`get_existing_cards`・`get_card`・`save_cards`・`update_card`)が使えるときは、それを使う。手順の API は次のように読み替える。設定ファイルは要らない。
+
+| 手順の API | コネクタ |
+|---|---|
+| `GET /api/titles` | `get_existing_cards` |
+| `POST /api/cards` | `save_cards`(423 の代わりに `blocked` が返る。扱いは手順4の423と同じ) |
+| `GET /api/cards/{id}` | `get_card`(タイトルで指定) |
+| `PUT /api/cards/{id}` | `update_card` |
+
+コネクタがないとき(ほかの環境や、つながっていないとき)だけ、下の API を curl で呼ぶ。
+
+## 接続情報(コネクタがないとき)
 
 `~/.config/hikidashi/config` に次の2行がある。なければユーザーに作成を頼み、作業を止める。
 
